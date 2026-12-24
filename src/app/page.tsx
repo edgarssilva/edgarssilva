@@ -81,7 +81,7 @@ const education = [
     {
         "school": "IPC - ESTGOH",
         "addres": "https://www.estgoh.ipc.pt/",
-        "degree": "Bachlors's Degree of Informatics Engineering (LEI)",
+        "degree": "Bachelor's Degree of Informatics Engineering (LEI)",
         "date": "2019 - 2022",
         "image": estgoh,
     },
@@ -111,9 +111,9 @@ export default function HomePage() {
                 <div className="sm:w-3/4 lg:w-[65%]">
                     <Badge variant="default"><span className="font-semibold pb-0.5">Looking for opportunities</span></Badge>
                     <h1 className="my-1 scroll-m-20 font-extrabold tracking-tight text-5xl lg:text-6xl">
-                        <span>Hi, I'm </span>
+                        <span>Hi, I&apos;m </span>
                         <span className="text-nowrap">
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">Edgar</span>
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-purple-400 via-pink-500 to-red-500">Edgar</span>
                             👋
                         </span>
                     </h1>
@@ -135,7 +135,7 @@ export default function HomePage() {
                     <div className="w-full lg:basis-[65%] shrink-0">
                         <h3 className="scroll-m-20 pb-2 text-2xl font-bold tracking-tight first:mt-0">About me</h3>
                         <p className="leading-7">
-                            I’m a Software Engineering Master’s graduate from Portugal, passionate about programming since high school. Started in web development, with a strong focus on Java and JavaScript, using frameworks like React.js and Next.js. Currently, I’m working in AI Operations creating applications that ingest millions of events and device metrics in real time, to find outliers and their root cause. To achive this I have been working with Kafka, AWS and Kubernetes. In my spare time, I enjoy working on game development.
+                            I’m a Software Engineering Master’s graduate from Portugal, passionate about programming since high school. Started in web development, with a strong focus on Java and JavaScript, using frameworks like React.js and Next.js. Currently, I’m working in AI Operations creating applications that ingest millions of events and device metrics in real time, to find outliers and their root cause. To achieve this I have been working with Kafka, AWS and Kubernetes. In my spare time, I enjoy working on game development.
                         </p>
 
 
@@ -179,10 +179,10 @@ export default function HomePage() {
                             </div>
                             <div className="flex-1 flex flex-col">
                                 <div className="w-full flex justify-between">
-                                    <Link className="font-semibold text-xs sm:text-sm hover:underline underline-offset-2 leading-2" href={e.addres} target="_blank">
+                                    <Link className="font-semibold text-xs sm:text-sm hover:underline underline-offset-2" href={e.addres} target="_blank">
                                         {e.company}
                                     </Link>
-                                    <p className="text-right text-xs sm:text-sm text-muted-foreground flex-shrink-0">{e.date}</p>
+                                    <p className="text-right text-xs sm:text-sm text-muted-foreground shrink-0">{e.date}</p>
                                 </div>
                                 <p className="text-xs sm:text-sm -mt-0.5">{e.role}</p>
                             </div>
@@ -202,10 +202,10 @@ export default function HomePage() {
                             </div>
                             <div className="flex-1 flex flex-col">
                                 <div className="w-full flex justify-between">
-                                    <Link className="font-semibold text-xs sm:text-sm hover:underline underline-offset-2 leading-2" href={e.addres} target="_blank">
+                                    <Link className="font-semibold text-xs sm:text-sm hover:underline underline-offset-2" href={e.addres} target="_blank">
                                         {e.school}
                                     </Link>
-                                    <p className="text-right text-xs sm:text-sm text-muted-foreground flex-shrink-0">{e.date}</p>
+                                    <p className="text-right text-xs sm:text-sm text-muted-foreground shrink-0">{e.date}</p>
                                 </div>
                                 <p className="text-xs sm:text-sm -mt-0.5">{e.degree}</p>
                             </div>

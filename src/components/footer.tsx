@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { GithubIcon, LinkedinIcon, MailIcon } from 'lucide-react';
+import { MailIcon } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './icons';
 
 export function Footer() {
     return (
@@ -8,25 +9,25 @@ export function Footer() {
             <div className="flex items-center justify-between">
                 <div>
                     <p className="text-sm text-muted-foreground">
-                        © 2024 Edgar Silva. All rights reserved.
+                        © {new Date().getFullYear()} Edgar Silva. All rights reserved.
                     </p>
                 </div>
                 <div className='shrink-0 text-muted-foreground'>
-                    <a href="https://linkedin.com/in/edgarssilva" target='_blank'>
-                        <Button variant="ghost" size="icon">
+                    <Button asChild variant="ghost" size="icon">
+                        <a href="https://linkedin.com/in/edgarssilva" target='_blank' aria-label="LinkedIn">
                             <LinkedinIcon className='h-5 w-5' />
-                        </Button>
-                    </a>
-                    <a href="mailto:edgarasdaa10@gmail.com">
-                        <Button variant="ghost" size="icon">
+                        </a>
+                    </Button>
+                    <Button asChild variant="ghost" size="icon">
+                        <a href="mailto:edgarasdaa10@gmail.com" aria-label="Email">
                             <MailIcon className='h-5 w-5' />
-                        </Button>
-                    </a>
-                    <a href="https://github.com/edgarssilva" target='_blank'>
-                        <Button variant="ghost" size="icon">
+                        </a>
+                    </Button>
+                    <Button asChild variant="ghost" size="icon">
+                        <a href="https://github.com/edgarssilva" target='_blank' aria-label="GitHub">
                             <GithubIcon className='h-5 w-5' />
-                        </Button>
-                    </a>
+                        </a>
+                    </Button>
                 </div>
             </div>
         </footer>

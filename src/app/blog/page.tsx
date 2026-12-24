@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '~/com
 import RevealSection from '~/components/reveal-section';
 
 export default function Blog() {
-    let blogs = getBlogPosts().sort((a, b) => new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1);
+    const blogs = getBlogPosts().sort((a, b) => new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1);
 
     return (
         <main className="container mx-auto my-8 px-4">
@@ -15,7 +15,7 @@ export default function Blog() {
             <RevealSection className="grid gap-6 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1">
                 {blogs.map((blog) => (
                     <Link href={`/blog/${blog.slug}`} key={blog.slug}>
-                        <Card key={blog.slug} className="hover:shadow transition-shadow duration-200">
+                        <Card key={blog.slug} className="hover:shadow-sm transition-shadow duration-200">
                             <CardHeader>
                                 <CardTitle className="text-xl font-semibold">{blog.metadata.title}</CardTitle>
                                 <CardDescription className="text-sm text-muted-foreground">{formatDate(blog.metadata.publishedAt, false)}</CardDescription>

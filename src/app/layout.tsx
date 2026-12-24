@@ -20,9 +20,9 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" className={`${inter.variable}`}>
-            <body >
-                <div className="max-w-[925px] min-h-[100vh] mx-auto px-8 sm:px-6 antialiased flex flex-col">
+        <html lang="en" className={inter.variable} suppressHydrationWarning>
+            <body>
+                <div className="max-w-[925px] min-h-screen mx-auto px-8 sm:px-6 antialiased flex flex-col">
                     <ThemeProvider
                         attribute="class"
                         defaultTheme="system"
@@ -36,8 +36,8 @@ export default function RootLayout({
                 </div>
                 <SpeedInsights />
                 <Analytics />
+                <noscript dangerouslySetInnerHTML={{ __html: '<style>.motion{ opacity: 1 !important; transform: translateY(0px) !important; filter: blur(0px) !important;}</style>' }} />
             </body>
-            <noscript dangerouslySetInnerHTML={{ __html: '<style>.motion{ opacity: 1 !important; transform: translateY(0px) !important; filter: blur(0px) !important;}</style>' }} />
-        </html >
+        </html>
     );
 }

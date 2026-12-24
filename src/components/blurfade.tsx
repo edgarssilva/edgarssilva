@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect } from "react";
+import React from "react";
 import { motion, useInView } from "framer-motion";
 
-export default function RevealSection({ children, className = "" }) {
-    const ref = React.useRef(null);
+export default function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+    const ref = React.useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
 
     const variants = {

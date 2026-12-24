@@ -2,7 +2,8 @@ import Image from "next/image"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "~/components/ui/card"
-import { GithubIcon, ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "lucide-react"
+import { GithubIcon } from "~/components/icons"
 import Link from "next/link"
 
 interface ProjectCardProps {
@@ -28,13 +29,12 @@ export function ProjectCard({
                 <Image
                     src={imageUrl}
                     alt={`Preview of ${title}`}
-                    layout="fill"
-                    objectFit="cover"
-                    className="absolute top-0 left-0 w-full h-full"
+                    fill
+                    className="object-cover"
                 />
             </div>
             <div>
-                <CardHeader className="p-4 flex-grow">
+                <CardHeader className="p-4 grow">
                     <CardTitle className="text-xl font-bold line-clamp-1">{title}</CardTitle>
                     <CardDescription className="line-clamp-2">{description}</CardDescription>
                 </CardHeader>

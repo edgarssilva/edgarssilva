@@ -5,4 +5,4 @@ My expertise is in web development, with a strong focus on Java and JavaScript, 
 Recently, I’ve been working with AWS, focusing on serverless architectures with Lambda.
 In my spare time, I enjoy working on game development.
 
-You can read more about me on my [website](https://edgarssilva.me/).
+You can read more about me on my [website](https://edgarssilva.com/).
