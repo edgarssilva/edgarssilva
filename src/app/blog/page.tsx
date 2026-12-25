@@ -1,33 +1,62 @@
-import React from 'react';
-import Link from 'next/link';
-import { formatDate, getBlogPosts } from '~/app/blog/utils';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '~/components/ui/card';
-import RevealSection from '~/components/reveal-section';
+import { ArrowUpRightIcon } from "lucide-react";
+import { type Metadata } from "next";
+import Link from "next/link";
+
+import { formatDate, getBlogPosts } from "~/app/blog/utils";
+import { article } from "~/lib/products";
+
+export const metadata: Metadata = {
+    title: "Blog - Edgar Silva",
+    description: "Posts and articles by Edgar Silva.",
+};
+
+type Entry = { title: string; summary: string; href: string; publishedAt: string; date: string };
+
+/** Published on other sites. These link straight to the original. */
+const elsewhere: Entry[] = [
+    {
+        title: "From Rules to Intent",
+        summary: "How Sentinel turns a network problem described in plain words into anomaly detection. Written with Luís Castro for Altice Labs' InnovAction magazine (PDF).",
+        href: article,
+        publishedAt: "2026-12",
+        date: "December 2026",
+    },
+];
 
 export default function Blog() {
-    const blogs = getBlogPosts().sort((a, b) => new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1);
+    const posts = getBlogPosts().map(({ slug, metadata: { title, summary, publishedAt } }) => ({
+        title,
+        summary,
+        publishedAt,
+        href: `/blog/${slug}`,
+        date: formatDate(publishedAt),
+    }));
+    const entries = [...elsewhere, ...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
     return (
-        <main className="container mx-auto my-8 px-4">
-            <h1 className="text-4xl font-bold mb-4">Blog ✍️</h1>
-            <p className="text-lg text-muted-foreground mb-8">Welcome to the blog! Here you can find all the blog posts.</p>
-
-            <RevealSection className="grid gap-6 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1">
-                {blogs.map((blog) => (
-                    <Link href={`/blog/${blog.slug}`} key={blog.slug}>
-                        <Card key={blog.slug} className="hover:shadow-sm transition-shadow duration-200">
-                            <CardHeader>
-                                <CardTitle className="text-xl font-semibold">{blog.metadata.title}</CardTitle>
-                                <CardDescription className="text-sm text-muted-foreground">{formatDate(blog.metadata.publishedAt, false)}</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-muted-foreground">{blog.metadata.summary}</p>
-                            </CardContent>
-                        </Card>
-                    </Link>
-                ))}
-            </RevealSection>
+        <main>
+            <h1 className="pt-10 pb-8 text-4xl leading-none font-semibold tracking-tight sm:text-[2.5rem]">Blog</h1>
+            <ul>
+                {entries.map(({ title, summary, href, publishedAt, date }) => {
+                    const external = href.startsWith("http");
+                    return (
+                        <li key={href} className="border-t">
+                            <Link
+                                href={href}
+                                className="group grid items-baseline gap-x-4 py-4 sm:grid-cols-[1fr_auto]"
+                                {...(external && { target: "_blank", rel: "noreferrer" })}
+                            >
+                                <strong className="font-semibold decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline">
+                                    {title}
+                                    {external && <ArrowUpRightIcon aria-hidden="true" className="ml-1 inline size-4 align-[-0.15em] text-muted-foreground" />}
+                                </strong>
+                                <time dateTime={publishedAt} className="text-[0.9375rem] text-muted-foreground max-sm:order-last">{date}</time>
+                                <span className="max-w-prose text-muted-foreground">{summary}</span>
+                            </Link>
+                        </li>
+                    );
+                })}
+            </ul>
         </main>
     );
 }
-

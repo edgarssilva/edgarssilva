@@ -1,42 +1,34 @@
 import "~/styles/globals.css";
 
-import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { type Metadata } from "next";
-import { Navbar } from "~/components/navbar";
-import { ThemeProvider } from "~/components/theme-provider";
-import { Footer } from "~/components/footer";
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Analytics } from "@vercel/analytics/react"
+import { Instrument_Sans } from "next/font/google";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+import { Header } from "~/components/header";
+import { ThemeProvider } from "~/components/theme-provider";
+
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://www.edgarssilva.com"),
     title: "Edgar Silva - Software Engineer",
-    description: "Personal website of Edgar Silva, a software engineer based in Portugal.",
-    //  icons: [{ rel: "icon", url: "./favicon.ico" }],
+    description: "Edgar Silva is a software engineer in Portugal, focused on production AI and distributed systems.",
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" className={inter.variable} suppressHydrationWarning>
+        <html lang="en" className={sans.variable} suppressHydrationWarning>
             <body>
-                <div className="max-w-[925px] min-h-screen mx-auto px-8 sm:px-6 antialiased flex flex-col">
-                    <ThemeProvider
-                        attribute="class"
-                        defaultTheme="system"
-                        enableSystem={true}
-                        disableTransitionOnChange={true}
-                    >
-                        <Navbar />
+                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+                    <div className="mx-auto flex min-h-screen max-w-[47.5rem] flex-col px-5 sm:px-8">
+                        <Header />
                         {children}
-                        <Footer />
-                    </ThemeProvider>
-                </div>
+                        <footer className="mt-auto pt-12 pb-7 text-sm text-muted-foreground">© {new Date().getFullYear()} Edgar Silva</footer>
+                    </div>
+                </ThemeProvider>
                 <SpeedInsights />
                 <Analytics />
-                <noscript dangerouslySetInnerHTML={{ __html: '<style>.motion{ opacity: 1 !important; transform: translateY(0px) !important; filter: blur(0px) !important;}</style>' }} />
             </body>
         </html>
     );

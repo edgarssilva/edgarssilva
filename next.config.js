@@ -5,11 +5,6 @@
 await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
-const config = {
-    images: {
-        remotePatterns: [{ protocol: "https", hostname: "placehold.co" }],
-        dangerouslyAllowSVG: true,
-    },
-};
+const config = {};
 
 export default config;
