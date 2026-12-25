@@ -3,8 +3,10 @@ import { notFound } from 'next/navigation';
 import { CustomMDX } from '~/components/mdx';
 import { formatDate, getBlogPosts } from '../utils';
 
+type Props = { params: Promise<{ slug: string }> };
+
 export async function generateStaticParams() {
-    let posts = getBlogPosts();
+    const posts = getBlogPosts();
 
     return posts.map((post) => {
         return {
@@ -13,8 +15,9 @@ export async function generateStaticParams() {
     });
 }
 
-export function generateMetadata({ params }) {
-    const post = getBlogPosts().find((post) => post.slug === params.slug);
+export async function generateMetadata({ params }: Props) {
+    const { slug } = await params;
+    const post = getBlogPosts().find((post) => post.slug === slug);
     if (!post) return;
 
     return {
@@ -36,19 +39,20 @@ export function generateMetadata({ params }) {
     };
 }
 
-export default async function Blog({ params }) {
-    let post = getBlogPosts().find((post) => post.slug === params.slug);
+export default async function Blog({ params }: Props) {
+    const { slug } = await params;
+    const post = getBlogPosts().find((post) => post.slug === slug);
     if (!post) return notFound();
 
     return (
-        <main className='mt-6'>
-            <h1 className='text-5xl sm:text-6xl font-bold leading-none text-pretty'>{post.metadata.title}</h1>
-            <p className='my-4'>{formatDate(post.metadata.publishedAt, false)}</p>
-            {/*<p>{post.metadata.summary}</p>*/}
-            <article className="prose !max-w-none dark:prose-invert prose-neutral prose-headings:mt-8 prose-headings:mb-2 prose-headings:font-semibold prose-headings:text-black prose-h1:text-5xl prose-h2:text-4xl prose-h3:text-3xl prose-h4:text-2xl prose-h5:text-xl prose-h6:text-lg dark:prose-headings:text-white">
+        <main className="pt-10">
+            <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-[2.5rem]">{post.metadata.title}</h1>
+            <p className="mt-3 mb-8 text-muted-foreground">
+                <time dateTime={post.metadata.publishedAt}>{formatDate(post.metadata.publishedAt)}</time>
+            </p>
+            <article className="prose max-w-[65ch] wrap-break-word prose-neutral dark:prose-invert prose-headings:mt-10 prose-headings:mb-2 prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-[1.625rem] prose-h2:text-xl prose-h3:text-lg">
                 <CustomMDX source={post.content} />
             </article>
-        </main >
+        </main>
     );
 }
-
